@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" role="img" aria-labelledby="title description">
+  <title id="title">A bear holding a birthday cake</title>
+  <desc id="description">A little bear gently bounces while holding a cake with glowing candles.</desc>
+  <defs>
+    <linearGradient id="fur" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#D9AE86"/>
+      <stop offset="1" stop-color="#B98261"/>
+    </linearGradient>
+    <linearGradient id="cake" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#F6C8C0"/>
+      <stop offset="1" stop-color="#DF9299"/>
+    </linearGradient>
+    <linearGradient id="icing" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFF1DD"/>
+      <stop offset="1" stop-color="#F9DCD1"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bear-bounce { transform-box: fill-box; transform-origin: center bottom; animation: bear-bounce 2.4s ease-in-out infinite; }
+    .head-wiggle { transform-box: fill-box; transform-origin: center bottom; animation: head-wiggle 3.6s ease-in-out infinite; }
+    .flame { transform-box: fill-box; transform-origin: center bottom; animation: flame-flicker .7s ease-in-out infinite alternate; }
+    .sparkle { transform-box: fill-box; transform-origin: center; animation: sparkle 1.5s ease-in-out infinite alternate; }
+    @keyframes bear-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes head-wiggle { 0%, 35%, 65%, 100% { transform: rotate(0); } 45% { transform: rotate(-3deg); } 55% { transform: rotate(3deg); } }
+    @keyframes flame-flicker { from { transform: scale(.88, 1); } to { transform: scale(1.08, 1.12); } }
+    @keyframes sparkle { from { opacity: .35; transform: scale(.8); } to { opacity: 1; transform: scale(1.15); } }
+    @media (prefers-reduced-motion: reduce) {
+      .bear-bounce, .head-wiggle, .flame, .sparkle { animation: none; }
+    }
+  </style>
+
+  <ellipse cx="150" cy="254" rx="83" ry="12" fill="#E8C8B8"/>
+  <g class="bear-bounce">
+    <ellipse cx="150" cy="190" rx="57" ry="68" fill="url(#fur)"/>
+    <ellipse cx="150" cy="197" rx="34" ry="45" fill="#F4E2CC"/>
+    <ellipse cx="112" cy="235" rx="29" ry="17" fill="#B98261"/>
+    <ellipse cx="188" cy="235" rx="29" ry="17" fill="#B98261"/>
+
+    <path d="M108 153c-18 5-28 18-25 34 2 11 12 16 22 10l21-19m66-25c18 5 28 18 25 34-2 11-12 16-22 10l-21-19"
+      fill="none" stroke="#B98261" stroke-width="20" stroke-linecap="round"/>
+
+    <g class="head-wiggle">
+      <circle cx="105" cy="62" r="25" fill="#B98261"/>
+      <circle cx="195" cy="62" r="25" fill="#B98261"/>
+      <circle cx="105" cy="62" r="13" fill="#E9BDB0"/>
+      <circle cx="195" cy="62" r="13" fill="#E9BDB0"/>
+      <circle cx="150" cy="99" r="59" fill="url(#fur)"/>
+      <ellipse cx="127" cy="104" rx="5" ry="7" fill="#59443F"/>
+      <ellipse cx="173" cy="104" rx="5" ry="7" fill="#59443F"/>
+      <ellipse cx="115" cy="120" rx="9" ry="5" fill="#E99C9D" opacity=".65"/>
+      <ellipse cx="185" cy="120" rx="9" ry="5" fill="#E99C9D" opacity=".65"/>
+      <ellipse cx="150" cy="123" rx="22" ry="17" fill="#F4E2CC"/>
+      <ellipse cx="150" cy="117" rx="7" ry="5" fill="#59443F"/>
+      <path d="M150 122c-1 7-7 9-11 7m11-7c1 7 7 9 11 7" fill="none" stroke="#59443F" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <ellipse cx="150" cy="215" rx="58" ry="7" fill="#D9AE86"/>
+    <path d="M104 165h92v45h-92z" fill="url(#cake)"/>
+    <path d="M104 165c9 0 9 7 18 7s9-7 18-7 9 7 18 7 9-7 18-7 9 7 20 7v11h-92z" fill="url(#icing)"/>
+    <path d="M117 154v-20m32 20v-24m32 24v-20" stroke="#D8A85C" stroke-width="4" stroke-linecap="round"/>
+    <path class="flame" d="M117 133c-8-9 5-12 2-21 12 8 10 15 3 21m27-4c-8-9 5-12 2-21 12 8 10 15 3 21m27 4c-8-9 5-12 2-21 12 8 10 15 3 21" fill="#F2A65A"/>
+    <circle cx="127" cy="192" r="4" fill="#FFF1DD"/>
+    <circle cx="150" cy="198" r="4" fill="#FFF1DD"/>
+    <circle cx="173" cy="192" r="4" fill="#FFF1DD"/>
+    <ellipse cx="98" cy="181" rx="14" ry="11" fill="#D9AE86"/>
+    <ellipse cx="202" cy="181" rx="14" ry="11" fill="#D9AE86"/>
+  </g>
+  <path class="sparkle" d="m67 108 4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#D8A85C"/>
+  <path class="sparkle" d="m232 125 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#C97E89"/>
+</svg>
