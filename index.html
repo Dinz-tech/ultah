@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FFF8EF">
+    <meta name="description" content="A birthday surprise blooming just for you.">
+    <title>Sakura in Bloom — A Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <img class="sakura-branch sakura-branch--top" src="assets/images/sakura-branch.svg" alt="" aria-hidden="true">
+    <div class="falling-petals" aria-hidden="true">
+      <span style="--left:8%;--size:10px;--duration:25s;--delay:-9s;--drift:54px"></span>
+      <span style="--left:28%;--size:9px;--duration:23s;--delay:-4s;--drift:86px"></span>
+      <span style="--left:50%;--size:10px;--duration:27s;--delay:-13s;--drift:72px"></span>
+      <span style="--left:72%;--size:9px;--duration:24s;--delay:-19s;--drift:62px"></span>
+      <span style="--left:92%;--size:13px;--duration:28s;--delay:-11s;--drift:-55px"></span>
+    </div>
+
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Sakura in Bloom, home">Sakura <span>in Bloom</span></a>
+      <p class="music-status" id="music-status" role="status" aria-live="polite" hidden></p>
+    </header>
+
+    <main class="site-main">
+      <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+      <section class="screen screen--cover" data-screen="cover" aria-labelledby="cover-title">
+        <div class="paper-card cover-card">
+          <p class="eyebrow">A LITTLE WORLD MADE FOR YOU</p>
+          <h1 id="cover-title">A birthday blooming<br>just for you</h1>
+          <p class="intro-copy" data-sequence>A little light, a little love, and a surprise waiting to unfold.</p>
+
+          <div class="candle-scene" data-sequence role="img" aria-label="A softly glowing birthday candle">
+            <span class="candle-halo" aria-hidden="true"></span>
+            <span class="candle-flame" aria-hidden="true"></span>
+            <span class="candle-wick" aria-hidden="true"></span>
+            <span class="candle-wax" aria-hidden="true"></span>
+            <span class="candle-base" aria-hidden="true"></span>
+          </div>
+
+          <p class="countdown-label" data-sequence>THE MOMENT IS GETTING CLOSER</p>
+          <div class="countdown" id="countdown" data-sequence role="timer" aria-label="Countdown to January 1, 2027 at midnight WITA">
+            <div class="countdown-unit"><span id="days">00</span><small>HARI</small></div>
+            <span class="countdown-colon" aria-hidden="true">:</span>
+            <div class="countdown-unit"><span id="hours">00</span><small>JAM</small></div>
+            <span class="countdown-colon" aria-hidden="true">:</span>
+            <div class="countdown-unit"><span id="minutes">00</span><small>MENIT</small></div>
+            <span class="countdown-colon" aria-hidden="true">:</span>
+            <div class="countdown-unit"><span id="seconds">00</span><small>DETIK</small></div>
+          </div>
+          <p class="status-message" id="status" data-sequence aria-live="polite">A little surprise is waiting for you.</p>
+
+          <button class="envelope-button" id="gift-open" data-sequence type="button" disabled aria-describedby="gift-hint">
+            <span class="envelope-icon" aria-hidden="true"><span>♡</span></span>
+            <span id="gift-button-label">Open your birthday gift</span>
+          </button>
+          <p class="gift-hint" id="gift-hint" data-sequence>The envelope will open when the countdown ends.</p>
+        </div>
+      </section>
+
+      <section class="screen screen--birthday" data-screen="birthday" aria-labelledby="birthday-title" hidden>
+        <div class="paper-card birthday-card">
+          <p class="eyebrow">SEBUAH HARI UNTUK KAMU</p>
+          <h2 id="birthday-title" tabindex="-1">Selamat Ulang Tahun ke-21, Beyyy ♡</h2>
+          <div class="birthday-bear" data-sequence role="img" aria-label="Beruang animasi yang memegang kue ulang tahun">
+            <img src="assets/images/birthday-bear.svg" alt="" aria-hidden="true">
+          </div>
+          <p class="birthday-subtitle" id="birthday-subtitle" data-sequence></p>
+          <div class="birthday-letter" id="birthday-letter" data-sequence></div>
+          <button class="primary-button" data-sequence type="button" data-go="question">Masih ada yang ingin aku sampaikan... <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="screen screen--question" data-screen="question" aria-labelledby="question-title" hidden>
+        <div class="paper-card question-card">
+          <p class="eyebrow">A LITTLE MOMENT BEFORE THE NEXT CHAPTER</p>
+          <h2 id="question-title" tabindex="-1">Sebelum itu kamu pilih siapa?</h2>
+          <p class="intro-copy" data-sequence>Pilih salah satu, ya ♡</p>
+          <div class="question-form" id="question-form" data-sequence>
+            <p class="question-choice-label">Kamu pilih</p>
+            <div class="choice-stage" id="choice-stage" role="group" aria-label="Pilih Rapangeyel atau Mas Addin">
+              <button class="choice-button choice-button--runaway" id="choice-rapangeyel" type="button" aria-label="Rapangeyel, pilihan yang suka kabur">Rapangeyel</button>
+              <button class="choice-button choice-button--answer" id="choice-mas-addin" type="button">Mas Addin</button>
+            </div>
+            <p class="question-hint" id="question-hint" aria-live="polite">Coba tangkap Rapangeyel kalau bisa 😉</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen--letter" data-screen="letter" aria-labelledby="letter-title" hidden>
+        <div class="paper-card letter-card">
+          <p class="eyebrow">DUNIA KECIL KITA</p>
+          <h2 id="letter-title" tabindex="-1">Dua dunia yang perlahan menjadi cerita bersama.</h2>
+          <p class="dedication" data-sequence>Untuk Beyyy, yang kehadirannya ingin terus kusyukuri.</p>
+          <article class="love-letter" id="love-letter" data-sequence>
+            <div class="letter-envelope" aria-hidden="true"><span>♡</span></div>
+            <p class="letter-prompt">Pesan kecil yang disegel khusus buatmu.</p>
+            <button class="letter-open-button" id="letter-open" type="button" aria-expanded="false" aria-controls="love-letter-paper">Buka suratku ♡</button>
+            <div class="letter-paper" id="love-letter-paper" hidden>
+              <h3 tabindex="-1">Surat kecil untukmu ♡</h3>
+              <div id="love-letter-body"></div>
+            </div>
+          </article>
+          <button class="primary-button" data-sequence type="button" data-go="promise">Ada sesuatu lagi untukmu <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="screen screen--promise" data-screen="promise" aria-labelledby="promise-title" hidden>
+        <div class="paper-card promise-card">
+          <div class="promise-gate" id="promise-gate">
+            <h2 id="promise-page-title" tabindex="-1">Satu pesan kecil untukmu</h2>
+            <button class="primary-button promise-open-button" id="promise-open" type="button" aria-expanded="false" aria-controls="promise-reveal">Aku punya sesuatu untukmu ♡</button>
+          </div>
+          <div class="promise-reveal" id="promise-reveal" role="region" aria-label="Cuplikan dan pesan untukmu" hidden>
+            <h2 id="promise-title" tabindex="-1">Sampai tangan kita benar-benar bertemu.</h2>
+            <p class="promise-subtitle">Untuk setiap jarak yang belum bisa kita lewati, dan setiap pertemuan yang masih ingin kita nantikan.</p>
+            <figure class="promise-scene">
+              <video class="promise-video" controls playsinline preload="metadata" aria-label="Video pesan untukmu">
+                <source src="assets/video/video%20anime.mp4" type="video/mp4">
+                Browser kamu tidak mendukung pemutar video.
+              </video>
+              <p class="promise-video-hint" id="promise-video-hint" aria-live="polite">Video sedang dimuat...</p>
+            </figure>
+            <div class="promise-message">
+              <p>Beyyy,</p>
+              <p>Sekarang, mungkin aku belum bisa menggenggam tanganmu seperti laki-laki dalam video ini. Mungkin untuk saat ini, yang bisa kulakukan hanya mengulurkan tanganku lewat layar, berharap kamu tahu bahwa ada seseorang di kejauhan yang selalu ingin menjangkaumu.</p>
+              <p>Tapi aku percaya, suatu hari nanti, akan ada saat ketika aku bisa benar-benar menggenggam tanganmu. Entah tanganku yang menggenggammu lebih dulu, atau tanganmu yang datang menyambut tanganku. Aku ingin kita punya kesempatan untuk merasakan hal-hal sederhana yang selama ini hanya bisa kita bayangkan.</p>
+              <p>Dan aku nggak tahu sampai kapan kesempatan itu akan kita miliki. Mungkin kita akan diberi waktu yang panjang untuk terus berjalan bersama, sampai rambut kita memutih dan banyak hal telah kita lewati. Atau mungkin, seperti setiap kehidupan yang punya akhirnya sendiri, suatu hari nanti salah satu dari kita harus lebih dahulu berpamitan.</p>
+              <p>Namun, selama kita masih diberi waktu untuk saling menemukan, aku ingin menggunakan waktu itu sebaik mungkin bersamamu. Aku nggak ingin menunggu sampai kehilangan kesempatan untuk mengatakan betapa berharganya kamu dalam hidupku.</p>
+              <p>Beyyy, aku tahu perjalanan kita nggak selalu mudah. Ada hari ketika kita saling membuat bahagia, ada juga hari ketika kita justru saling menyakiti. Kita pernah salah paham, berbeda pendapat, kecewa, bahkan mungkin pernah merasa bahwa memahami satu sama lain bukanlah hal yang mudah.</p>
+              <p>Tapi aku berharap, sesulit apa pun hari yang sedang kita lewati, kita nggak lupa bahwa di balik semua perbedaan itu ada dua orang yang pernah memilih untuk saling menyayangi. Aku ingin kita terus belajar memahami, bukan hanya ingin dimengerti. Belajar mendengarkan, bukan hanya menunggu giliran untuk berbicara. Dan belajar memperbaiki sesuatu ketika tanpa sengaja kita saling melukai.</p>
+              <p>Kalau suatu hari kamu lelah, datanglah kepadaku. Ceritakan apa pun yang ingin kamu ceritakan. Kalau kamu membutuhkan bantuan, jangan ragu untuk mencariku. Kalau kamu sedang nggak ingin mengatakan apa-apa, itu juga gapapa. Aku nggak selalu punya jawaban untuk semua masalahmu, tapi aku ingin tetap berusaha menjadi seseorang yang mau mendengarkan dan menemanimu melewatinya.</p>
+              <p>Maaf karena jarak membuatku nggak bisa selalu berada di sampingmu. Maaf juga untuk saat-saat ketika aku sendiri belum bisa memberikan kehadiran dan perhatian yang kamu butuhkan. Aku masih belajar, Beyyy. Dan selama kamu masih mengizinkanku berjalan bersamamu, aku ingin terus memperbaiki diri, bukan hanya melalui kata-kata, tetapi juga melalui hal-hal kecil yang bisa kamu rasakan.</p>
+              <p>Sampai hari ketika kita akhirnya bisa saling menggenggam tanpa layar, tanpa jarak, dan tanpa harus membayangkan bagaimana rasanya berada di dekat satu sama lain, tetaplah jaga dirimu baik-baik, ya.</p>
+              <p>Aku ingin bertemu denganmu, memelukmu, dan menggenggam tanganmu sedikit lebih lama. Bukan karena takut kehilangan waktu, melainkan karena masih ada begitu banyak hal yang ingin kita lalui bersama.</p>
+              <p>Terima kasih sudah menjadi bagian dari hidupku, Beyyy.</p>
+              <p>Aku menyayangimu.</p>
+            </div>
+            <div class="promise-signoff" id="promise-signoff">
+              <p class="promise-signoff-title">Suki dayo~~</p>
+              <span class="promise-signoff-heart" aria-hidden="true">♡</span>
+              <p class="promise-signoff-from">— Dari mamas, untuk Byyy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <audio id="background-music" loop preload="none" aria-hidden="true">
+      <source src="assets/songs/Multo%20%E2%80%94%20Cup%20of%20Joe%20%28Lyrics%29.mp3" type="audio/mpeg">
+    </audio>
+    <div class="thank-you-note" id="thank-you-note" role="status" aria-live="polite" hidden>
+      <span>terimakasihh udahh pilihh akuuu</span>
+    </div>
+    <footer class="site-footer">Dibuat khusus, untuk byyy❤️ <span aria-hidden="true">♡</span></footer>
+  </body>
+</html>
